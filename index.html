@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy 21st, Prachi</title>
+<meta name="claude:search" content="An interactive 21st birthday card in lavender and dark chocolate. Open the card, then tap the squares of a chocolate bar to read birthday wishes.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6dcf5;--paper:#fbf8ff;--ink:#35201a;--lav:#8a6bbf;--choc:#3b2018;--choc2:#55301f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1630;--paper:#2d2244;--ink:#f1e9ff;--lav:#b9a0e8}}
+:root[data-theme="dark"]{--bg:#1e1630;--paper:#2d2244;--ink:#f1e9ff;--lav:#b9a0e8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Fraunces,Georgia,serif;text-align:center;display:grid;place-items:center;padding:28px 16px}
+main{width:100%;max-width:420px;background:var(--paper);border-radius:200px 200px 18px 18px;padding:64px 24px 32px;box-shadow:0 20px 50px #3b201833}
+h1{font-size:clamp(2.4rem,11vw,3.4rem);line-height:1.05;margin:12px 0}
+p{line-height:1.6}
+svg{width:110px;height:120px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+#open{background:var(--choc);color:#fbf8ff;border:0;border-radius:40px;padding:14px 30px}
+#inside[hidden]{display:none}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--choc);padding:8px;border-radius:12px;margin:18px 0}
+.bar button{aspect-ratio:1;border:0;border-radius:7px;background:var(--choc2);color:#e6dcf5;font-size:1.5rem;box-shadow:inset 3px 3px 0 #ffffff1f,inset -3px -3px 0 #00000066}
+.bar button.done{background:var(--lav);color:#1e1630;box-shadow:none}
+#msg{min-height:5em;font-size:1.15rem;font-style:italic}
+body{background:linear-gradient(160deg,#140d2b,#3d2766 45%,#8a6bbf 80%,#e7b7cf);background-size:100% 100%;overflow-x:hidden}
+main{position:relative;z-index:1;box-shadow:0 0 70px #cdb4ff88,0 30px 60px #0006;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.9)}}
+h1{background:linear-gradient(100deg,var(--ink) 35%,var(--lav) 50%,var(--ink) 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+svg{width:150px;height:160px;transform-origin:bottom;animation:grow 2s .5s both,sway 5s 2.5s ease-in-out infinite}
+@keyframes grow{from{transform:scale(0)}}
+@keyframes sway{50%{transform:rotate(4deg)}}
+#open{animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 10px #8a6bbf44;transform:scale(1.05)}}
+#inside>*{animation:rise .8s both}
+.bar{perspective:600px}
+.bar button{animation:flip .7s both}
+.bar button:nth-child(2n){animation-delay:.15s}
+.bar button:nth-child(3n){animation-delay:.3s}
+@keyframes flip{from{transform:rotateY(90deg)}}
+#msg.pop{animation:rise .6s both}
+.petal,.star{position:fixed;pointer-events:none;top:0;left:0}
+.petal{width:10px;height:16px;border-radius:50% 0;background:#c9aef5;z-index:2}
+.star{width:3px;height:3px;border-radius:50%;background:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.petal{display:none}}
+.heart{position:fixed;left:0;top:0;pointer-events:none;font-style:normal;color:#f3c4e0;z-index:2}
+@media(prefers-reduced-motion:reduce){.heart{display:none}}
+.moon{position:fixed;right:8vw;top:5vh;width:64px;height:64px;border-radius:50%;box-shadow:-16px 12px 0 #fff3cf;filter:drop-shadow(0 0 16px #fff3cf)}
+#cake[hidden],#after[hidden]{display:none}
+#cake,#after{animation:rise 1s both}
+#flame{display:block;margin:0 auto;width:28px;height:44px;border:0;padding:0;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(at 50% 75%,#fff 10%,#ffd45e 40%,#ff7a3d);box-shadow:0 0 35px 10px #ffb34788;transform-origin:bottom;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.9,1.12) rotate(4deg)}}
+#flame.out{visibility:hidden}
+.stick{width:16px;height:70px;margin:0 auto;border-radius:4px;background:repeating-linear-gradient(45deg,#8a6bbf 0 7px,#e6dcf5 7px 14px)}
+.big{font-size:6rem;font-weight:700;line-height:1;margin:8px;color:var(--lav);text-shadow:0 0 24px var(--lav)}
+</style>
+</head>
+<body>
+<div class="moon" aria-hidden="true"></div>
+<main>
+<svg viewBox="0 0 110 120" aria-hidden="true"></svg>
+<h1>Definitely not a birthday wish, Prachi</h1>
+<div id="closed"><p>You hate birthday wishes. So I waited, and this is technically not on your birthday.</p><button id="open">Open your card</button></div>
+<div id="inside" hidden>
+<p>Lavender and dark chocolate, because you like them. Break off a square.</p>
+<div class="bar"></div>
+<p id="msg" aria-live="polite">Six squares, six totally-not-wishes.</p>
+<div id="cake" hidden><p>One candle. Tap the flame, close your eyes, and don’t tell anyone what you wished for.</p><button id="flame" aria-label="Blow out the candle"></button><div class="stick"></div></div>
+<div id="after" hidden><div class="big">21</div><p>I hope this one comes true, Prachi.</p></div>
+</div>
+</main>
+<script>
+const s=document.querySelector('svg');let h='';
+[[30,22,-14],[55,8,0],[80,22,14]].forEach(([x,y,r])=>{h+=`<path d="M55 118Q${x} 85 ${x} ${y+10}" stroke="#6f8a5c" stroke-width="2.5" fill="none"/>`;
+for(let i=0;i<7;i++)h+=`<ellipse cx="${x+(i%2?5:-5)}" cy="${y+i*7}" rx="5" ry="7" fill="${i%2?'#8a6bbf':'#a98bd9'}" transform="rotate(${r} ${x} ${y})"/>`});
+s.innerHTML=h;
+const wishes=[
+'May 21 be gentle with you and generous too.',
+'May your BAMS exams be kinder than your syllabus.',
+'Future Vaidya Prachi: today’s prescription is cake, and rest.',
+'May your dosa always be crisp and the chutney unlimited.',
+'May you get that bungee jump this year. Scream as loud as you like.',
+'Last square: fine, it was a wish. Happy belated 21st, nakchadi.'];
+const bar=document.querySelector('.bar'),msg=document.getElementById('msg');
+wishes.forEach((w,i)=>{const b=document.createElement('button');b.textContent='P';b.setAttribute('aria-label','Wish '+(i+1));
+b.onclick=()=>{b.classList.add('done');b.textContent='♥';msg.textContent=w};bar.appendChild(b)});
+document.getElementById('open').onclick=()=>{document.getElementById('closed').hidden=true;document.getElementById('inside').hidden=false};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,R=Math.random;
+function bit(c){const e=document.createElement('i');e.className=c;e.setAttribute('aria-hidden','true');document.body.appendChild(e);return e}
+for(let i=0;i<60;i++){const e=bit('star');e.style.left=R()*100+'vw';e.style.top=R()*100+'vh';if(!calm)e.animate([{opacity:.1},{opacity:1}],{duration:1000+R()*2500,iterations:Infinity,direction:'alternate',delay:-R()*3000})}
+if(!calm)for(let i=0;i<28;i++){const e=bit('petal'),x=R()*100,d=7000+R()*8000;e.style.opacity=.4+R()*.5;e.animate([{transform:`translate(${x}vw,-5vh) rotate(0)`},{transform:`translate(${x+R()*30-15}vw,105vh) rotate(${R()*720}deg)`}],{duration:d,iterations:Infinity,delay:-R()*d})}
+function burst(x,y,n){if(calm)return;for(let i=0;i<n;i++){const e=bit('petal'),a=R()*6.28,r=60+R()*180;if(i%3==0)e.style.background='#8a5a44';e.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+Math.cos(a)*r}px,${y+Math.sin(a)*r+80}px) rotate(${R()*540}deg)`,opacity:0}],{duration:1100+R()*700,easing:'cubic-bezier(.1,.7,.3,1)',fill:'forwards'}).onfinish=()=>e.remove()}}
+document.getElementById('open').addEventListener('click',()=>burst(innerWidth/2,innerHeight/2,90));
+bar.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const q=b.getBoundingClientRect();burst(q.x+q.width/2,q.y+q.height/2,18);msg.classList.remove('pop');void msg.offsetWidth;msg.classList.add('pop');
+if(bar.querySelectorAll('.done').length==6)for(let i=0;i<5;i++)setTimeout(()=>burst(R()*innerWidth,R()*innerHeight*.6,35),i*350)});
+if(!calm){
+for(let i=0;i<12;i++){const e=bit('heart'),x=R()*95,d=9000+R()*8000;e.textContent='♥';e.style.fontSize=12+R()*22+'px';e.animate([{transform:`translate(${x}vw,108vh)`,opacity:.8},{transform:`translate(${x+5}vw,50vh) scale(1.3)`},{transform:`translate(${x-3}vw,-8vh)`,opacity:0}],{duration:d,iterations:Infinity,delay:-R()*d})}
+addEventListener('pointerdown',ev=>{for(let i=0;i<6;i++){const e=bit('star'),a=i*1.05;e.animate([{transform:`translate(${ev.clientX}px,${ev.clientY}px) scale(2)`},{transform:`translate(${ev.clientX+Math.cos(a)*35}px,${ev.clientY+Math.sin(a)*35}px) scale(0)`}],{duration:600,fill:'forwards'}).onfinish=()=>e.remove()}});
+let timer;bar.addEventListener('click',ev=>{if(!ev.target.closest('button'))return;clearInterval(timer);const t=[...msg.textContent];let n=0;msg.textContent='';timer=setInterval(()=>{msg.textContent+=t[n++]||'';if(n>=t.length)clearInterval(timer)},35)});
+}
+const cake=document.getElementById('cake'),flame=document.getElementById('flame'),after=document.getElementById('after');
+bar.addEventListener('click',()=>{if(bar.querySelectorAll('.done').length==6&&after.hidden)cake.hidden=false});
+flame.onclick=()=>{flame.classList.add('out');setTimeout(()=>{cake.hidden=true;after.hidden=false;for(let i=0;i<7;i++)setTimeout(()=>burst(R()*innerWidth,R()*innerHeight*.7,40),i*300)},700)};
+</script>
+</body>
+</html>
